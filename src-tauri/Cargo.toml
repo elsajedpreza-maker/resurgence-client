@@ -1,0 +1,29 @@
+[package]
+name = "resurgence-client"
+version = "0.1.0"
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls", "multipart"] }
+tokio = { version = "1", features = ["fs", "rt-multi-thread", "macros", "time"] }
+futures-util = "0.3"
+sha1 = "0.10"
+zip = { version = "2", default-features = false, features = ["deflate"] }
+dirs = "5"
+sysinfo = "0.32"
+base64 = "0.22"
+
+[target.'cfg(windows)'.dependencies]
+keyring = { version = "3", features = ["windows-native"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+keyring = { version = "3", features = ["apple-native"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+keyring = { version = "3", features = ["sync-secret-service"] }
