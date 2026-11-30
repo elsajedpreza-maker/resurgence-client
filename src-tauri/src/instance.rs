@@ -2,7 +2,7 @@ use serde::{Deserialize, Serialize};
 use std::path::Path;
 
 fn default_ram() -> u32 {
-    4096
+    6000
 }
 
 fn default_name() -> String {
@@ -73,6 +73,7 @@ impl InstanceSettings {
 #[derive(Serialize, Deserialize, Clone)]
 #[serde(rename_all = "camelCase")]
 pub struct InstanceConfig {
+    /// Display name shown in the launcher.
     #[serde(default = "default_name")]
     pub name: String,
     /// "vanilla" or "fabric" for now.

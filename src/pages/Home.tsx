@@ -1,4 +1,5 @@
 import { Play } from "lucide-react";
+import Scene from "../components/Scene";
 import type { AppInfo } from "../lib/api";
 import type { Launcher } from "../lib/useLauncher";
 
@@ -10,45 +11,49 @@ export default function Home({ info, launcher, accountName, instanceName }: { in
 
   return (
     <div className="page home">
-      <header>
-        <h1>Ready when you are.</h1>
-        <p className="muted">Minecraft {info.minecraft} · Java {info.javaMajor}{instanceName ? ` · ${instanceName}` : ""}</p>
-      </header>
+      <section className="hero">
+        <Scene />
+        <div className="hero-body">
+          <h1>Ready when you are.</h1>
+          <p className="muted">Minecraft {info.minecraft} · Java {info.javaMajor}{instanceName ? ` · ${instanceName}` : ""}</p>
 
-      <div className="play-row">
-        <button className="play" disabled={busy} onClick={play}>
-          <Play size={20} fill="currentColor" />
-          {label}
-        </button>
-        <span className="muted small">
-          {phase === "preparing" && progress
-            ? `${progress.stage}${progress.total > 1 ? ` · ${progress.done}/${progress.total}` : ""}`
-            : phase === "preparing"
-            ? "Getting things ready…"
-            : phase === "running"
-            ? "Game is running."
-            : import.meta.env.DEV && !accountName
-            ? "Developer test mode: offline, single-player only."
-            : ""}
-        </span>
-      </div>
+          <div className="play-row">
+            <button className="play" disabled={busy} onClick={play}>
+              <Play size={20} fill="currentColor" />
+              {label}
+            </button>
+            <span className="muted small">
+              {phase === "preparing" && progress
+                ? `${progress.stage}${progress.total > 1 ? ` · ${progress.done}/${progress.total}` : ""}`
+                : phase === "preparing"
+                ? "Getting things ready…"
+                : phase === "running"
+                ? "Game is running."
+                : import.meta.env.DEV && !accountName
+                ? "Developer test mode: offline, single-player only."
+                : ""}
+            </span>
+          </div>
 
-      {phase === "preparing" && (
-        <div className="bar" role="progressbar" aria-valuenow={Math.round(pct)}>
-          <div className="bar-fill" style={{ width: `${pct}%` }} />
+          {phase === "preparing" && (
+            <div className="bar" role="progressbar" aria-valuenow={Math.round(pct)}>
+              <div className="bar-fill" style={{ width: `${pct}%` }} />
+            </div>
+          )}
+          {phase === "error" && <p className="error">{message}</p>}
         </div>
-      )}
-      {phase === "error" && <p className="error">{message}</p>}
-
-      <section className="panel">
-        <h2>Account</h2>
-        <p className="muted">{accountName ? `Signed in as ${accountName}.` : "No account yet. Open Accounts to sign in with Microsoft."}</p>
       </section>
 
-      <section className="panel">
-        <h2>Recent activity</h2>
-        <p className="muted">Nothing played yet. Your sessions will show up here.</p>
-      </section>
+      <div className="two-col">
+        <section className="panel">
+          <h2>Account</h2>
+          <p className="muted">{accountName ? `Signed in as ${accountName}.` : "No account yet. Open Accounts to sign in with Microsoft."}</p>
+        </section>
+        <section className="panel">
+          <h2>Recent activity</h2>
+          <p className="muted">Nothing played yet. Your sessions will show up here.</p>
+        </section>
+      </div>
     </div>
   );
 }

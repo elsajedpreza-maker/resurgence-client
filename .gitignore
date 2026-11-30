@@ -1,14 +1,10 @@
-﻿node_modules/
+# dependencies and build output: never commit these
+node_modules/
 dist/
 src-tauri/target/
-target/
-.env
-.env.*
-!.env.example
+src-tauri/gen/
+
+# misc
 *.log
-*.tmp
 .DS_Store
-Thumbs.db
-.vscode/
-.idea/
 icon-temp.png

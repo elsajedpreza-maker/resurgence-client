@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { invoke } from "@tauri-apps/api/core";
-import Scene from "./components/Scene";
 import Sidebar, { PageId } from "./components/Sidebar";
 import Titlebar from "./components/Titlebar";
 import Home from "./pages/Home";
@@ -56,7 +55,6 @@ export default function App() {
 
   return (
     <div className="shell">
-      <Scene />
       <Titlebar />
       <Sidebar page={page} onNavigate={setPage} accountName={accountName} />
       <main className="content">

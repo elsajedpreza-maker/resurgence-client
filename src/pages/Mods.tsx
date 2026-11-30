@@ -170,7 +170,6 @@ export default function Mods() {
 
       {!isPack && (
         <div className="seg" role="group" aria-label="Mod loader" style={{ justifySelf: "start" }}>
-          <button className={loader === "vanilla" ? "on" : ""} onClick={() => chooseLoader("vanilla")}>Vanilla</button>
           <button className={loader === "fabric" ? "on" : ""} onClick={() => chooseLoader("fabric")}>Fabric</button>
           <button disabled title="Coming soon">Forge</button>
           <button disabled title="Coming soon">NeoForge</button>
@@ -203,7 +202,7 @@ export default function Mods() {
           )}
 
           {!isPack && loader === "vanilla" ? (
-            <p className="muted">Pick Fabric above to browse mods.</p>
+            <p className="muted">Select Fabric above to use mods with this instance.</p>
           ) : (source !== "curseforge" || hasKey) && (
             <p className="muted small">
               {searching ? "Searching…" : query.trim() ? "Results" : "Most popular"} · click a name to open its page

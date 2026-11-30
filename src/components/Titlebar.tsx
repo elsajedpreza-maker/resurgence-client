@@ -1,4 +1,6 @@
 import { getCurrentWindow } from "@tauri-apps/api/window";
+import { Moon, Sun } from "lucide-react";
+import { useTheme } from "../lib/theme";
 
 type Win = ReturnType<typeof getCurrentWindow>;
 
@@ -12,9 +14,14 @@ const act = (fn: (w: Win) => Promise<void>) => () => {
 };
 
 export default function Titlebar() {
+  const { resolved, setChoice } = useTheme();
+  const next = resolved === "dark" ? "light" : "dark";
   return (
     <header className="titlebar" data-tauri-drag-region>
       <div className="window-controls">
+        <button aria-label={`Switch to ${next} mode`} title={`Switch to ${next} mode`} onClick={() => setChoice(next)}>
+          {resolved === "dark" ? <Sun /> : <Moon />}
+        </button>
         <button aria-label="Minimize" onClick={act((w) => w.minimize())}>
           <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6h7" /></svg>
         </button>
